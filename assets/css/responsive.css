@@ -1,0 +1,385 @@
+/**
+ * Responsive CSS - Media Queries
+ * Mobile-first approach
+ */
+
+/* ============================================
+   Tablet Breakpoint (max-width: 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 260px;
+  }
+
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .span-3 {
+    grid-column: span 2;
+  }
+
+  .search-bar {
+    width: 280px;
+  }
+
+  .user-info {
+    display: none;
+  }
+}
+
+
+/* ============================================
+   Mobile / Tablet Breakpoint (max-width: 991px)
+   ============================================ */
+@media (max-width: 991px) {
+  /* Sidebar - Hidden by default on mobile */
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .app.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  /* Main wrapper - Full width on mobile */
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  /* Header adjustments */
+  .header {
+    padding: 0 var(--space-md);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .search-bar {
+    display: none;
+  }
+
+  .header-action.search-mobile {
+    display: flex;
+  }
+
+  /* Page header */
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions .btn {
+    flex: 1;
+  }
+
+  /* Grid adjustments */
+  .grid-cols-4,
+  .grid-cols-3,
+  .grid-cols-2 {
+    grid-template-columns: 100%;
+  }
+
+  .span-2,
+  .span-3 {
+    grid-column: span 1;
+  }
+
+  /* Cards */
+  .card {
+    padding: var(--space-md);
+  }
+
+  /* Tables - Scroll horizontally */
+  .table-container {
+    margin: 0 calc(-1 * var(--space-md));
+    padding: 0 var(--space-md);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-sm) var(--space-md);
+    white-space: nowrap;
+  }
+
+  .table-actions {
+    opacity: 1;
+  }
+
+  /* Forms */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stats */
+  .stat-value {
+    font-size: var(--text-2xl);
+  }
+
+  /* Main content */
+  .main-content {
+    padding: var(--space-md);
+  }
+
+  /* Tabs */
+  .tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    white-space: nowrap;
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+
+/* ============================================
+   Mobile Portrait (max-width: 480px)
+   ============================================ */
+@media (max-width: 480px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  /* Logo */
+  .logo-text {
+    display: none;
+  }
+
+  /* Header */
+  .header-right {
+    gap: var(--space-xs);
+  }
+
+  .header-action {
+    width: 40px;
+    height: 40px;
+  }
+
+  .user-profile {
+    padding: var(--space-xs);
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Page title */
+  .page-title {
+    font-size: var(--text-2xl);
+  }
+
+  /* Stat cards */
+  .stat-card {
+    padding: var(--space-md);
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stat-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .page-actions {
+    flex-direction: column;
+  }
+
+  /* Table cells */
+  .table-file-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .table-file-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .table-file-name {
+    max-width: 120px;
+  }
+
+  /* Activity */
+  .activity-item::before {
+    left: 15px;
+  }
+
+  .activity-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .activity-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Empty state */
+  .empty-state {
+    padding: var(--space-xl);
+  }
+
+  .empty-state-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .empty-state-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Avatar */
+  .avatar.xl {
+    width: 64px;
+    height: 64px;
+    font-size: var(--text-xl);
+  }
+
+  /* Settings specific */
+  .settings-avatar-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .settings-avatar-actions {
+    justify-content: center;
+  }
+  .cta-section {
+    padding: var(--space-xl);
+  }
+}
+
+
+/* ============================================
+   Touch Device Enhancements
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  .btn {
+    min-height: 44px;
+  }
+
+  .nav-item {
+    min-height: 48px;
+  }
+
+  .table-action {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Always show table actions */
+  .table-actions {
+    opacity: 1;
+  }
+
+  /* Remove hover states that don't work on touch */
+  .card:hover {
+    transform: none;
+  }
+
+  .stat-card:hover {
+    transform: none;
+  }
+}
+
+
+/* ============================================
+   High Resolution Displays
+   ============================================ */
+@media (min-width: 1400px) {
+  .main-content {
+    padding: var(--space-2xl);
+  }
+
+  .content-grid {
+    gap: var(--space-xl);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --sidebar-width: 300px;
+  }
+
+  .search-bar {
+    width: 420px;
+  }
+}
+
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+  .sidebar,
+  .header,
+  .menu-toggle,
+  .page-actions,
+  .table-actions {
+    display: none !important;
+  }
+
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}
+
